@@ -1,53 +1,94 @@
+
 const API_URL = 'http://localhost:3000/api/tasks';
 
 const formTarefa = document.getElementById('formTarefa');
 const listaTarefas = document.getElementById('tarefas');
+const campoBusca = document.getElementById('buscaTarefas');
+
+let tarefasCarregadas = [];
+
+// Exibir tarefas na tela
+function exibirTarefas(tarefas) {
+    listaTarefas.innerHTML = '';
+
+    if (tarefasCarregadas.length === 0) {
+        listaTarefas.textContent = 'Nenhuma tarefa cadastrada.';
+        return;
+    }
+
+    if (tarefas.length === 0) {
+        listaTarefas.textContent = 'Nenhuma tarefa encontrada.';
+        return;
+    }
+
+    tarefas.forEach((tarefa) => {
+        const card = document.createElement('div');
+        card.className = 'tarefa';
+
+        const titulo = document.createElement('h3');
+        titulo.textContent = tarefa.titulo;
+
+        const descricao = document.createElement('p');
+        descricao.textContent = tarefa.descricao || 'Sem descrição';
+
+        const prioridade = document.createElement('p');
+        prioridade.textContent = `Prioridade: ${tarefa.prioridade}`;
+
+        const status = document.createElement('p');
+        status.textContent = `Status: ${tarefa.status}`;
+
+        const botaoStatus = document.createElement('button');
+        botaoStatus.textContent = 'Avançar status';
+        botaoStatus.addEventListener('click', () => atualizarTarefa(tarefa));
+
+        const botaoExcluir = document.createElement('button');
+        botaoExcluir.textContent = 'Excluir';
+        botaoExcluir.addEventListener('click', () => excluirTarefa(tarefa.id));
+
+        card.append(
+            titulo,
+            descricao,
+            prioridade,
+            status,
+            botaoStatus,
+            botaoExcluir
+        );
+
+        listaTarefas.appendChild(card);
+    });
+}
 
 // Buscar e listar tarefas
 async function carregarTarefas() {
     try {
         const resposta = await fetch(API_URL);
-        const tarefas = await resposta.json();
 
-        listaTarefas.innerHTML = '';
-
-        if (tarefas.length === 0) {
-            listaTarefas.textContent = 'Nenhuma tarefa cadastrada.';
-            return;
+        if (!resposta.ok) {
+            throw new Error('Erro ao buscar tarefas.');
         }
 
-        tarefas.forEach((tarefa) => {
-            const card = document.createElement('div');
-            card.className = 'tarefa';
+        tarefasCarregadas = await resposta.json();
 
-            const titulo = document.createElement('h3');
-            titulo.textContent = tarefa.titulo;
-
-            const descricao = document.createElement('p');
-            descricao.textContent = tarefa.descricao || 'Sem descrição';
-
-            const prioridade = document.createElement('p');
-            prioridade.textContent = `Prioridade: ${tarefa.prioridade}`;
-
-            const status = document.createElement('p');
-            status.textContent = `Status: ${tarefa.status}`;
-
-            const botaoStatus = document.createElement('button');
-            botaoStatus.textContent = 'Avançar status';
-            botaoStatus.addEventListener('click', () => atualizarTarefa(tarefa));
-
-            const botaoExcluir = document.createElement('button');
-            botaoExcluir.textContent = 'Excluir';
-            botaoExcluir.addEventListener('click', () => excluirTarefa(tarefa.id));
-
-            card.append(titulo, descricao, prioridade, status, botaoStatus, botaoExcluir);
-            listaTarefas.appendChild(card);
-        });
+        aplicarBusca();
     } catch (erro) {
         console.error('Erro ao carregar tarefas:', erro);
         listaTarefas.textContent = 'Não foi possível carregar as tarefas.';
     }
 }
+
+// Aplicar filtro de busca
+function aplicarBusca() {
+    const termo = campoBusca.value.trim().toLowerCase();
+
+    const tarefasFiltradas = tarefasCarregadas.filter((tarefa) =>
+        tarefa.titulo.toLowerCase().includes(termo)
+    );
+
+    exibirTarefas(tarefasFiltradas);
+}
+
+// Pesquisar tarefas enquanto digita
+campoBusca.addEventListener('input', aplicarBusca);
 
 // Cadastrar tarefa
 formTarefa.addEventListener('submit', async (evento) => {
