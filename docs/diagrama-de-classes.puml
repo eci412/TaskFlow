@@ -1,0 +1,11 @@
+@startuml
+
+class Tarefa {
+    + id: number
+    + titulo: string
+    + descricao: string
+    + prioridade: string
+    + status: string
+}
+
+@enduml

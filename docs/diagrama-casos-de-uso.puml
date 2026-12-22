@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+
+actor "Usuário" as Usuario
+
+rectangle "Sistema TaskFlow" {
+    usecase "Cadastrar tarefa" as UC1
+    usecase "Listar tarefas" as UC2
+    usecase "Atualizar status" as UC3
+    usecase "Excluir tarefa" as UC4
+    usecase "Buscar tarefa pelo título" as UC5
+    usecase "Definir prioridade" as UC6
+}
+
+Usuario --> UC1
+Usuario --> UC2
+Usuario --> UC3
+Usuario --> UC4
+Usuario --> UC5
+Usuario --> UC6
+
+@enduml
