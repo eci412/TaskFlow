@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Organize suas tarefas de forma simples</p>
+    </header>
+
+    <main>
+        <section class="formulario">
+            <h2>Nova tarefa</h2>
+
+            <form id="formTarefa">
+                <input type="text" id="titulo" placeholder="Título da tarefa" required>
+
+                <textarea id="descricao" placeholder="Descrição da tarefa"></textarea>
+
+                <select id="prioridade">
+                    <option value="baixa">Baixa</option>
+                    <option value="media" selected>Média</option>
+                    <option value="alta">Alta</option>
+                </select>
+
+                <button type="submit">Adicionar tarefa</button>
+            </form>
+        </section>
+
+        <section class="lista-tarefas">
+            <h2>Minhas tarefas</h2>
+            <div id="tarefas"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
