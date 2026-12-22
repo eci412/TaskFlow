@@ -42,6 +42,7 @@ O TaskFlow disponibiliza as seguintes funcionalidades:
 - **Excluir tarefas:** remove atividades cadastradas.
 - **Classificar prioridades:** permite identificar a prioridade de cada tarefa.
 - **Acompanhar status:** organiza as atividades entre A Fazer, Em andamento e Concluída.
+- **Buscar tarefas:** permite localizar atividades pelo título utilizando um campo de pesquisa.
 
 ## 5. Estrutura do Projeto
 
@@ -67,7 +68,7 @@ TaskFlow/
 ├── tests/
 │   └── tasks.test.js
 ├── .gitignore
-├── eslint.config.mjs
+├── eslint.config.js
 ├── package.json
 └── README.md
 ```
@@ -177,13 +178,13 @@ Essa organização permite acompanhar o progresso, visualizar prioridades e mant
 
 ## 11. Mudança de Escopo
 
-Durante o planejamento, foi identificada a possibilidade de ampliar as funcionalidades inicialmente previstas.
+Durante o desenvolvimento, foi identificada a possibilidade de ampliar as funcionalidades inicialmente previstas.
 
-Foi proposta a implementação de uma funcionalidade adicional de **busca de tarefas**, permitindo localizar atividades com maior facilidade.
+Foi implementada uma funcionalidade adicional de **busca de tarefas**, permitindo localizar atividades pelo título diretamente na interface do sistema.
 
-Essa mudança representa uma evolução do escopo inicial e demonstra a aplicação de ajustes durante o ciclo de desenvolvimento.
+A funcionalidade foi testada manualmente, verificando a localização de tarefas existentes e o comportamento apresentado quando nenhuma tarefa corresponde ao termo pesquisado.
 
-**Importante:** a funcionalidade de busca será considerada concluída somente após sua implementação e validação no sistema.
+Essa alteração ampliou o escopo inicial do projeto e demonstrou a possibilidade de adaptar o desenvolvimento conforme as necessidades identificadas durante o processo.
 
 ## 12. Considerações Finais
 
