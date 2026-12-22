@@ -12,11 +12,12 @@ rectangle "Sistema TaskFlow" {
     usecase "Definir prioridade" as UC6
 }
 
-Usuario --> UC1
-Usuario --> UC2
-Usuario --> UC3
-Usuario --> UC4
-Usuario --> UC5
-Usuario --> UC6
+Usuario -- UC1
+Usuario -- UC2
+Usuario -- UC3
+Usuario -- UC4
+Usuario -- UC5
+
+UC1 ..> UC6 : <<include>>
 
 @enduml
