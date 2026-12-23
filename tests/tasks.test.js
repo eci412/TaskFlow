@@ -27,6 +27,31 @@ describe('Testes da API TaskFlow', () => {
 
         tarefaId = resposta.body.id;
     });
+        test('Não deve cadastrar tarefa sem título', async () => {
+        const resposta = await request(app)
+            .post('/api/tasks')
+            .send({
+                titulo: '',
+                descricao: 'Tarefa sem título',
+            });
+
+        expect(resposta.status).toBe(400);
+        expect(resposta.body.mensagem).toBe(
+            'O título da tarefa é obrigatório.'
+        );
+    });
+        test('Não deve atualizar uma tarefa inexistente', async () => {
+        const resposta = await request(app)
+            .put('/api/tasks/9999')
+            .send({
+                status: 'Em andamento',
+            });
+
+        expect(resposta.status).toBe(404);
+        expect(resposta.body.mensagem).toBe(
+            'Tarefa não encontrada.'
+        );
+    });
 
     test('Deve atualizar uma tarefa', async () => {
         const resposta = await request(app)
@@ -37,6 +62,15 @@ describe('Testes da API TaskFlow', () => {
 
         expect(resposta.status).toBe(200);
         expect(resposta.body.status).toBe('Em andamento');
+    });
+        test('Não deve excluir uma tarefa inexistente', async () => {
+        const resposta = await request(app)
+            .delete('/api/tasks/9999');
+
+        expect(resposta.status).toBe(404);
+        expect(resposta.body.mensagem).toBe(
+            'Tarefa não encontrada.'
+        );
     });
 
     test('Deve excluir uma tarefa', async () => {
