@@ -123,30 +123,27 @@ A API utiliza respostas HTTP para indicar o resultado das operações e validar 
 
 **Observação:** nesta versão, as tarefas são armazenadas em memória. Portanto, os dados cadastrados são reiniciados quando o servidor é encerrado.
 
-## 8. Testes Automatizados e Qualidade
+## 8. Testes automatizados
 
-O projeto utiliza Jest e Supertest para validar o funcionamento das principais operações da API.
+O projeto utiliza Jest e Supertest para executar testes automatizados e verificar o funcionamento da API REST.
 
-Os testes contemplam:
+Atualmente, o sistema possui 10 testes automatizados:
 
-- Listagem de tarefas.
-- Cadastro de uma nova tarefa.
-- Atualização do status.
-- Exclusão de uma tarefa.
+1. Listagem de todas as tarefas.
+2. Cadastro de uma nova tarefa.
+3. Validação de cadastro sem título.
+4. Validação de título contendo apenas espaços.
+5. Tentativa de atualização de uma tarefa inexistente.
+6. Atualização do status de uma tarefa.
+7. Remoção de espaços excedentes no título durante a atualização.
+8. Validação de atualização com título vazio.
+9. Tentativa de exclusão de uma tarefa inexistente.
+10. Exclusão de uma tarefa.
 
-Para executar os testes:
+Para executar os testes, utilize o comando:
 
 ```bash
 npm test
-```
-
-Para executar a análise estática do código:
-
-```bash
-npm run lint
-```
-
-O ESLint auxilia na identificação de problemas e na manutenção de um padrão de qualidade no código-fonte.
 
 ## 9. Integração Contínua (CI)
 
