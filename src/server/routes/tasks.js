@@ -1,3 +1,4 @@
+
 import express from 'express';
 
 const router = express.Router();
@@ -23,7 +24,7 @@ router.post('/', (req, res) => {
 
     const novaTarefa = {
         id: proximoId++,
-        titulo,
+        titulo: titulo.trim(),
         descricao: descricao || '',
         prioridade: prioridade || 'media',
         status: 'A Fazer',
@@ -45,7 +46,22 @@ router.put('/:id', (req, res) => {
         });
     }
 
-    Object.assign(tarefa, req.body);
+    if (
+        Object.prototype.hasOwnProperty.call(req.body, 'titulo') &&
+        (typeof req.body.titulo !== 'string' || !req.body.titulo.trim())
+    ) {
+        return res.status(400).json({
+            mensagem: 'O título da tarefa é obrigatório.',
+        });
+    }
+
+    const dadosAtualizados = { ...req.body };
+
+    if (dadosAtualizados.titulo !== undefined) {
+        dadosAtualizados.titulo = dadosAtualizados.titulo.trim();
+    }
+
+    Object.assign(tarefa, dadosAtualizados);
 
     res.json(tarefa);
 });
