@@ -81,6 +81,30 @@ describe('Testes da API TaskFlow', () => {
         expect(resposta.body.status).toBe('Em andamento');
     });
 
+    test('Deve remover espaços excedentes do título ao atualizar', async () => {
+        const resposta = await request(app)
+            .put(`/api/tasks/${tarefaId}`)
+            .send({
+                titulo: '  Tarefa atualizada  ',
+            });
+
+        expect(resposta.status).toBe(200);
+        expect(resposta.body.titulo).toBe('Tarefa atualizada');
+    });
+
+    test('Não deve atualizar tarefa com título vazio', async () => {
+        const resposta = await request(app)
+            .put(`/api/tasks/${tarefaId}`)
+            .send({
+                titulo: '   ',
+            });
+
+        expect(resposta.status).toBe(400);
+        expect(resposta.body.mensagem).toBe(
+            'O título da tarefa é obrigatório.'
+        );
+    });
+
     test('Não deve excluir uma tarefa inexistente', async () => {
         const resposta = await request(app)
             .delete('/api/tasks/9999');
